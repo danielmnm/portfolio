@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Mendel · AI integration &amp; automation</title>
+<meta name="claude:search" content="A one-page portfolio for an AI integration and automation developer. It moves through three colour sections, one per project: a multi-agent workspace, a rental-listing matcher and an AI hub for a clothing brand, each with an annotated screenshot, key figures and expandable details. Includes a live demo, a short video tour and contact links.">
+<meta name="description" content="Daniel Mendel builds AI systems that do the routine work and hand every decision to a person: Hive, Rental Matcher, and an AI hub co-built for the brand Disregard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daniel Mendel · AI integration & automation">
+<meta property="og:description" content="AI systems that do the routine work and hand every decision to a person. See Hive, Rental Matcher and the Disregard hub.">
+<meta property="og:url" content="https://danielmnm.github.io/portfolio/">
+<meta property="og:image" content="https://danielmnm.github.io/portfolio/img/og.png">
+<meta name="twitter:image" content="https://danielmnm.github.io/portfolio/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23F2B632' stroke='%232A1E05' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --honey:#F2B632;--comb:#2A1E05;
+ --map:#E6EEF0;--route:#2E6F86;--ink-map:#12313B;
+ --wash:#1C1B1A;--silver:#C9C6BD;--celeste:#6FC3C9;--cream:#EDEAE2;
+ --gutter:max(4vw,20px);--max:1200px;
+}
+*{box-sizing:border-box;min-width:0}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font:17px/1.6 Geist,system-ui,sans-serif;color:var(--comb);background:var(--wash)}
+/* One ground for the whole page. The stops are placed by script at each world's position and blended in OKLab,
+   so honey and map blue meet through a shared low-chroma paper tone instead of a muddy green, and the
+   descent to washed black runs in even perceptual lightness steps. */
+#ground{background:linear-gradient(180deg,#F2B632,#F7D98A 30%,#F5EEDC 45%,#E6EEF0 55%,#E6EEF0 65%,#1C1B1A 78%)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Geist,sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--comb);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* hero: centred, the honeycomb as a faded layer behind the name */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px var(--gutter) 90px;overflow:hidden}
+/* Hive section: a honeycomb that fades out as you read down; the hero stays clean */
+#hive>.wrap{position:relative}
+.comb{position:absolute;left:0;top:0;width:100%;height:1100px;pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 16%,rgba(0,0,0,.45) 42%,transparent 85%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.9) 16%,rgba(0,0,0,.45) 42%,transparent 85%)}
+.role{font-weight:600;font-size:16px;margin-bottom:18px}
+.hero h1{font-size:clamp(58px,10.4vw,168px);font-weight:800;letter-spacing:-.045em;line-height:.9;white-space:nowrap}
+.hero .line{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(21px,2.4vw,31px);font-weight:500;line-height:1.22;max-width:28ch;margin:26px auto 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;background:transparent;cursor:pointer;font:inherit;font-weight:600}
+.btn.solid{background:var(--comb);color:var(--honey);border-color:var(--comb)}
+.hero .contact{margin-top:26px;font-size:15px;display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center}
+.worlds{margin-top:46px;display:flex;gap:8px;justify-content:center;flex-wrap:nowrap}
+.worlds a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 13px 7px 7px;border-radius:999px;background:rgba(255,255,255,.4);white-space:nowrap}
+.dot{width:18px;height:18px;border-radius:50%;display:block;flex:none}
+.dot.h{background:var(--honey);box-shadow:inset 0 0 0 3px var(--comb)}
+.dot.r{background:var(--route)}
+.dot.d{background:var(--wash);box-shadow:inset 0 0 0 4px var(--celeste)}
+
+/* worlds */
+section.world{padding:120px 0 150px;position:relative}
+#rental{padding-bottom:150px}
+#disregard{padding-top:150px}
+.world h2{font-size:clamp(46px,6.4vw,88px);font-weight:800;letter-spacing:-.04em}
+.world .intro{font-size:19.5px;max-width:58ch;margin:20px 0 0}
+.stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:48px;align-items:start}
+.shot{grid-column:1/span 8}
+.notes{grid-column:9/span 4}
+.cap{font-size:14px;margin:0 0 10px;opacity:.8}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 28px 70px rgba(42,30,5,.22)}
+.pic img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px Geist,sans-serif;pointer-events:none}
+.under{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.under .btn{padding:11px 18px;font-size:15px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin-bottom:14px;background:rgba(42,30,5,.1)}
+.tabs button{font:600 14.5px Geist,sans-serif;border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;color:inherit}
+.tabs button[aria-selected=true]{background:var(--comb);color:var(--honey)}
+.notes ol[hidden]{display:none}
+.notes ol{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.notes li{position:relative;padding-left:46px;font-size:15.5px;line-height:1.5}
+.notes li .n{position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.notes b{display:block;font-size:16.5px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px}
+.fact{font-size:15px;line-height:1.45}
+.fact b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+details{margin-top:46px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;font-weight:600;font-size:17.5px;padding:14px 0;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+summary::-webkit-details-marker{display:none}
+summary .chev{width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;flex:none;transition:transform .2s}
+details[open] summary .chev{transform:rotate(180deg)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:22px 0 6px}
+.cols h3{font-size:21px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px;font-size:15.5px}
+.cols li{margin-bottom:7px}
+
+/* Hive: honey cells behind the figures */
+#hive .pin,#hive .notes .n{background:var(--comb);color:var(--honey);box-shadow:0 0 0 5px rgba(242,182,50,.55)}
+#hive .fact b{display:grid;width:max-content;place-items:center;min-width:92px;height:80px;padding:0 14px;margin-bottom:12px;background:var(--comb);color:var(--honey);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font-size:34px}
+.tour{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:72px;align-items:center}
+.tour .t{grid-column:1/span 4}
+.tour video{grid-column:5/span 8;width:100%;border-radius:12px;display:block;background:#000;box-shadow:0 20px 60px rgba(42,30,5,.25)}
+.tour h3{font-size:34px;margin-bottom:10px}
+
+/* Rental Matcher: map paper; figures as map labels */
+#rental{color:var(--ink-map)}
+#rental :focus-visible{outline-color:var(--ink-map)}
+#rental .pin,#rental .notes .n{background:var(--route);color:#fff;box-shadow:0 0 0 5px rgba(46,111,134,.25)}
+#rental .fact b{font-size:40px}
+#rental .fact{border-left:4px solid var(--route);padding-left:14px}
+.mapcard{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 28px 70px rgba(18,49,59,.22);background:#F2F6F7}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapwrap{position:relative}
+.listing{position:absolute;left:4%;top:7%;width:min(340px,50%);background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(18,49,59,.22);padding:16px 18px 16px 28px;font-size:14px}
+.listing h4{margin:0 0 2px;font:700 19px "Bricolage Grotesque",sans-serif}
+.listing .sub{color:#56707a;font-size:13px}
+.match{display:flex;align-items:center;gap:10px;margin:12px 0}
+.match .bar{flex:1;height:8px;border-radius:9px;background:#E3ECEE;position:relative}
+.match .bar span{position:absolute;left:78%;width:8%;top:0;bottom:0;border-radius:9px;background:var(--route)}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #EDF2F3}
+.row.check{color:#9A5A1F}
+.srcs{display:flex;gap:6px;margin-top:10px;position:relative}
+.row.check{position:relative}
+.ipin{left:-18px!important;top:50%!important}
+.srcs span{font-size:12px;padding:3px 9px;border-radius:99px;background:#E6EEF0}
+.maplabel{position:absolute;font:600 14px Geist,sans-serif;color:var(--ink-map);background:rgba(255,255,255,.85);padding:3px 9px;border-radius:6px;transform:translate(-50%,-50%);white-space:nowrap}
+
+/* Disregard: washed black, spec-sheet figures */
+#disregard{color:var(--cream)}
+#disregard :focus-visible{outline-color:var(--celeste)}
+#disregard h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.005em;text-transform:uppercase;font-size:clamp(55px,7.7vw,106px);line-height:.92}
+#disregard .pin,#disregard .notes .n{background:var(--celeste);color:var(--wash);box-shadow:0 0 0 4px rgba(28,27,26,.75)}
+#disregard .pic{background:var(--wash);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px #3a3836}
+#disregard .btn{color:var(--cream)}
+#disregard .fact{border-top:1px solid #3a3836;padding-top:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;color:var(--silver)}
+#disregard .fact b{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:52px;color:var(--cream);letter-spacing:0}
+#disregard .cap{color:var(--silver);opacity:1}
+#disregard .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain>*{position:relative}
+
+footer{color:var(--silver);padding:30px 0 90px;position:relative}
+footer h2{color:var(--cream);font-size:clamp(40px,5.6vw,76px);font-weight:800;letter-spacing:-.04em;margin-bottom:22px;max-width:16ch}
+footer p{font-size:19px}
+footer .contact{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:30px;font-size:18px;color:var(--cream)}
+footer .tri{display:flex;gap:8px;margin-top:60px}
+
+/* where am I */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+.rail a{display:block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(128,128,128,.75);background:rgba(255,255,255,.3)}
+.rail a.on{transform:scale(1.35)}
+.rail a.h.on{background:var(--honey);border-color:var(--comb)}
+.rail a.r.on{background:var(--route);border-color:#fff}
+.rail a.d.on{background:var(--celeste);border-color:var(--wash)}
+.pic img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(15,14,13,.92);overflow:auto;display:none;padding:24px;cursor:zoom-out}
+.zoom.on{display:block}
+.zoom img{display:block;margin:0 auto;max-width:none;width:min(1600px,200%);border-radius:10px}
+.zoom button{position:fixed;top:14px;right:18px;font:600 15px Geist,sans-serif;background:#EDEAE2;color:#1C1B1A;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
+.zoomhint{font-size:13px;opacity:.75;margin-left:auto;align-self:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:900px){
+ .shot,.notes,.tour .t,.tour video{grid-column:1/-1}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .rail{top:auto;bottom:14px;right:50%;transform:translateX(50%);flex-direction:row;padding:7px 10px;border-radius:99px;background:rgba(128,128,128,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media(max-width:600px){
+ .hero h1{white-space:normal;font-size:clamp(58px,19vw,92px)}
+ .worlds{gap:5px}.worlds a{font-size:12.5px;padding:5px 9px 5px 5px;gap:5px}.dot{width:14px;height:14px}
+ .listing{position:relative;left:auto;top:auto;width:auto;margin:12px}
+ .maplabel{font-size:12px}
+ .pin{width:22px;height:22px;font-size:11px}
+ .notes li .n{width:28px;height:28px}
+ section.world{padding:90px 0 110px}
+}
+</style>
+</head>
+<body>
+<div id="ground">
+
+<header class="hero" id="top">
+ <div class="role">AI integration &amp; automation developer, Tel&nbsp;Aviv</div>
+ <h1>Daniel Mendel</h1>
+ <p class="line">I build AI systems that do the routine work and hand every decision to a person.</p>
+ <div class="btns">
+  <a class="btn solid" href="demo/">Open the live Hive demo</a>
+  <a class="btn" href="#tour">Watch the 1-minute tour</a>
+ </div>
+ <div class="contact"><a href="mailto:danielmnm2@gmail.com">danielmnm2@gmail.com</a><a href="https://github.com/danielmnm">github.com/danielmnm</a></div>
+ <nav class="worlds" aria-label="Projects">
+  <a href="#hive"><i class="dot h"></i>Hive</a>
+  <a href="#rental"><i class="dot r"></i>Rental Matcher</a>
+  <a href="#disregard"><i class="dot d"></i>Disregard</a>
+ </nav>
+</header>
+
+<section class="world" id="hive" aria-labelledby="hive-h">
+ <svg class="comb" id="comb" aria-hidden="true" preserveAspectRatio="xMidYMin slice"></svg>
+ <div class="wrap">
+  <h2 id="hive-h">Hive</h2>
+  <p class="intro">My own command centre. Every project I run lives here in one shape, AI agents work on them through Claude, and nothing important happens until I say yes.</p>
+  <div class="stage">
+   <div class="shot">
+    <div class="tabs" role="tablist" aria-label="Hive views">
+     <button role="tab" id="t-flows" aria-selected="true" aria-controls="v-flows">The agents</button>
+     <button role="tab" id="t-ctx" aria-selected="false" aria-controls="v-ctx">A project</button>
+    </div>
+    <div id="v-flows" role="tabpanel" aria-labelledby="t-flows">
+     <p class="cap">Hive's Flows map, from the demo with invented projects.</p>
+     <div class="pic">
+      <img src="img/hive-flows.webp" width="2228" height="1180" alt="Hive's Flows map: schedules and buttons on the left start agents in the middle (Context bee, Worker bee, Critic, Scribe, Scout, Weekly summary, Coding bee), whose work lands on the right in results to review, decisions for the owner, projects, a critic report, a weekly message and pull requests.">
+      <span class="pin" aria-hidden="true" style="left:2.4%;top:31.9%">1</span>
+      <span class="pin" aria-hidden="true" style="left:37.3%;top:42.4%">2</span>
+      <span class="pin" aria-hidden="true" style="left:72.3%;top:37.1%">3</span>
+     </div>
+    </div>
+    <div id="v-ctx" role="tabpanel" aria-labelledby="t-ctx" hidden>
+     <p class="cap">A sample client project's Context tab, from the demo.</p>
+     <div class="pic">
+      <img src="img/hive-context.webp" width="1556" height="1600" alt="The Context tab of a sample café project: a context health check (brief, who decides, decisions, status facts), the brief, who decides, the one measure, and three hard rules every chat and agent follows first.">
+      <span class="pin" aria-hidden="true" style="left:1.6%;top:8.6%">1</span>
+      <span class="pin" aria-hidden="true" style="left:1.6%;top:43%">2</span>
+      <span class="pin" aria-hidden="true" style="left:1.6%;top:65%">3</span>
+     </div>
+    </div>
+    <div class="under"><a class="btn" href="demo/">Open the live demo</a><span class="zoomhint">Click a screen to see it full size</span></div>
+   </div>
+   <div class="notes">
+    <ol id="n-flows">
+     <li><span class="n" aria-hidden="true">1</span><b>Started by a schedule or a button</b>Agents run on their own each night or day, or right away when I press a button in Hive.</li>
+     <li><span class="n" aria-hidden="true">2</span><b>Each agent has one job</b>The Critic attacks the work, the Worker bee moves projects forward. Every result says what it checked and what it did not do.</li>
+     <li><span class="n" aria-hidden="true">3</span><b>Anything that matters lands with me</b>Decisions, outside messages and anything public wait in my queue until I approve them.</li>
+    </ol>
+    <ol id="n-ctx" hidden>
+     <li><span class="n" aria-hidden="true">1</span><b>Context with a health check</b>Every project has the same parts, and Hive shows which are missing before an agent relies on them.</li>
+     <li><span class="n" aria-hidden="true">2</span><b>Who decides is written down</b>Agents know whose word wins, so their work stays a proposal until that person agrees.</li>
+     <li><span class="n" aria-hidden="true">3</span><b>Hard rules come first</b>Every chat and agent reads these before anything else. Claude reads them through an MCP server I designed.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>45+</b>tools Claude can use on Hive's MCP server</div>
+   <div class="fact"><b>7</b>agents, each with one job and hard limits</div>
+   <div class="fact"><b>0</b>outside actions without my yes</div>
+   <div class="fact"><b>All</b>changes logged with who, why and undo</div>
+  </div>
+  <div class="tour" id="tour">
+   <div class="t"><h3>The 1-minute tour</h3><p>A walk through the demo: the decision queue, an agent's result, the Flows map and a project.</p></div>
+   <video controls preload="metadata" poster="img/tour-poster.jpg" src="hive-walkthrough.mp4" aria-label="One-minute tour of the Hive demo, with captions on screen"></video>
+  </div>
+  <details>
+   <summary><span class="chev" aria-hidden="true">⌄</span>How it stays safe, and what it can't do yet</summary>
+   <div class="cols">
+    <div><h3>Guardrails</h3><ul>
+     <li>Agent decisions are saved as proposals; only I can mark something decided.</li>
+     <li>Anything that would send, pay or publish goes to my approval queue first.</li>
+     <li>Every change is logged with who made it and why, and can be undone.</li>
+     <li>Change limits pause an agent automatically if it starts running away.</li>
+     <li>A Critic agent attacks the work and Hive itself; it advises, it never edits.</li>
+     <li>A collaborator's private repository is read-only, and the backup refuses to run if their text or a secret would leave the machine.</li>
+     <li>Test suites cover data safety, ownership rules and agent identity.</li>
+    </ul></div>
+    <div><h3>Honest limits</h3><ul>
+     <li>Scheduled agents run on my PC, so they pause when it's off. A missed-run alert is next.</li>
+     <li>Built with AI coding agents. I designed the system, wrote the specs and tests, and reviewed what the AI produced.</li>
+     <li>Stack: Node.js MCP server, Python, SQLite, Claude, Model Context Protocol.</li>
+    </ul></div>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="world" id="rental" aria-labelledby="rental-h">
+ <div class="wrap">
+  <h2 id="rental-h">Rental Matcher</h2>
+  <p class="intro">Israeli rental listings are scattered across sites and written however the poster likes. This reads them all, merges duplicates into one card per flat, and ranks them by what matters to you, including your commute.</p>
+  <div class="stage">
+   <div class="shot">
+    <p class="cap">An illustration of one card, with an example listing.</p>
+    <div class="mapcard" role="img" aria-label="Illustration: a street map with a route from a flat to work, 12 minutes by bike, and a Rental Matcher card for an example 3-room flat. The card shows a 78 to 86 percent match, rent, commute time, a safe room, parking marked 'check this', and that the listing was merged from Yad2 and Komo.">
+     <div class="mapwrap">
+     <svg viewBox="0 0 800 500" aria-hidden="true">
+      <rect width="800" height="500" fill="#EEF3F4"/>
+      <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 120 L820 70"/><path d="M-10 300 L820 250"/><path d="M-10 440 L820 400"/><path d="M120 -10 L180 520"/><path d="M430 -10 L460 520"/><path d="M640 -10 L670 520"/></g>
+      <g stroke="#fff" stroke-width="6" fill="none"><path d="M-10 200 L820 160"/><path d="M330 -10 L360 520"/><path d="M540 -10 L560 520"/><path d="M740 -10 L760 520"/></g>
+      <path d="M800 0 C760 60 780 140 800 200Z" fill="#CFE3EA"/>
+      <path d="M470 120 C520 200 560 260 600 300 S690 380 712 410" fill="none" stroke="#2E6F86" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <circle cx="470" cy="120" r="13" fill="#2E6F86"/><circle cx="470" cy="120" r="5" fill="#fff"/>
+      <rect x="700" y="398" width="26" height="26" rx="6" fill="#12313B"/><path d="M707 418v-8l6-5 6 5v8" stroke="#fff" stroke-width="2" fill="none"/>
+     </svg>
+     <span class="maplabel" style="left:69%;top:24%">The flat</span>
+     <span class="maplabel" style="left:97%;top:90%;transform:translate(-100%,-50%)">Work · 12 min by bike</span>
+     <span class="pin" aria-hidden="true" style="left:73%;top:59%">3</span>
+     </div>
+     <div class="listing">
+      <h4>3 rooms, top floor</h4>
+      <div class="sub">Example listing, merged from 2 sites</div>
+      <div class="match"><div class="bar"><span></span></div><b>78–86%</b></div>
+      <div class="row"><span>Rent</span><b>₪6,900</b></div>
+      <div class="row"><span>Bike to work</span><b>12 min</b></div>
+      <div class="row"><span>Safe room</span><b>Yes</b></div>
+      <div class="row check"><span>Parking</span><b>Check this</b><span class="pin ipin" aria-hidden="true">2</span></div>
+      <div class="srcs"><span>Yad2</span><span>Komo</span><span class="pin ipin" aria-hidden="true">1</span></div>
+     </div>
+    </div>
+    <div class="under"><a class="btn" href="https://github.com/danielmnm/Rental-Matcher">See the code on GitHub</a></div>
+   </div>
+   <div class="notes">
+    <ol>
+     <li><span class="n" aria-hidden="true">1</span><b>One flat, one card</b>The same apartment posted on several sites is shown once, with every link. Two different flats are never merged.</li>
+     <li><span class="n" aria-hidden="true">2</span><b>A range, not a guess</b>When a listing leaves something open, the card says "check this" instead of inventing an answer.</li>
+     <li><span class="n" aria-hidden="true">3</span><b>Commute as a filter</b>Pick the places you go and how you get there; every flat shows the real travel time.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>0</b>wrong merges in 557 duplicate joins</div>
+   <div class="fact"><b>896</b>automated tests: 813 Python, 83 browser</div>
+   <div class="fact"><b>Local</b>runs on your own computer; nothing is sent out</div>
+   <div class="fact"><b>Open</b>source, with every decision written down</div>
+  </div>
+  <details>
+   <summary><span class="chev" aria-hidden="true">⌄</span>How the accuracy is measured</summary>
+   <div class="cols">
+    <div><h3>Rules first, AI as a checker</h3><ul>
+     <li>Listings are read by deterministic rules, which cost nothing and answer the same way every time.</li>
+     <li>An AI model was measured as a second reader. Its answer can never loosen a rule: when the two disagree, the card says "check this".</li>
+    </ul></div>
+    <div><h3>Measured before claimed</h3><ul>
+     <li>Rules are frozen before each new batch of listings is fetched.</li>
+     <li>Two blind labellers read every listing; budgets are set by what a mistake would cost the renter.</li>
+    </ul></div>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section class="world grain" id="disregard" aria-labelledby="dis-h">
+ <div class="wrap">
+  <h2 id="dis-h">Disregard</h2>
+  <p class="intro">A Tel Aviv brand of performance and daily wear, moving from one-of-one pieces to production runs. With its founder, I co-built an AI hub where roles for design, sourcing, marketing and the store work from one catalogue, and the founder approves anything that leaves the studio.</p>
+  <div class="stage">
+   <div class="shot">
+    <p class="cap">An example screen in the hub's style. Every item on it is invented; the real hub is private.</p>
+    <div class="pic">
+     <img src="img/disregard-hub.webp" width="2640" height="2216" alt="Example screen of the Disregard AI hub in washed black: a five-step request flow with 'Owner approves' highlighted, four AI roles on the left, a shared catalogue of six garments with evidence tags in the middle, and three requests waiting for the owner's approval on the right.">
+     <span class="pin" aria-hidden="true" style="left:2.6%;top:27%">1</span>
+     <span class="pin" aria-hidden="true" style="left:22%;top:44.2%">2</span>
+     <span class="pin" aria-hidden="true" style="left:72%;top:38.6%">3</span>
+    </div>
+    <div class="under"><a class="btn" href="disregard/">Open the example screen</a><span class="zoomhint">Click the screen to see it full size</span></div>
+   </div>
+   <div class="notes">
+    <ol>
+     <li><span class="n" aria-hidden="true">1</span><b>Four AI roles</b>Designer, Sourcing, Marketing and Store, each with a clear job and its own work in progress.</li>
+     <li><span class="n" aria-hidden="true">2</span><b>Facts with their certainty</b>Every piece in the shared catalogue says how sure each fact is: verified, reported, inferred or unknown.</li>
+     <li><span class="n" aria-hidden="true">3</span><b>The founder signs off</b>Supplier emails, prints and posts wait for a yes. Nothing leaves the studio without one.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>4</b>AI roles with one job each</div>
+   <div class="fact"><b>5</b>steps from request to done</div>
+   <div class="fact"><b>4</b>levels of certainty on every fact</div>
+  </div>
+  <details>
+   <summary><span class="chev" aria-hidden="true">⌄</span>What we built together</summary>
+   <div class="cols">
+    <div><h3>The system</h3><ul>
+     <li>A local hub where AI roles for design, sourcing, marketing and the store work from one shared catalogue of the brand's files.</li>
+     <li>A request moves through clear states: saved, worked on, checked, approved by the founder, done and recorded.</li>
+     <li>Built mainly with OpenAI Codex.</li>
+    </ul></div>
+    <div><h3>Why it exists</h3><ul>
+     <li>The brand is moving from one-of-one pieces toward production runs, and needed design, suppliers and brand voice to stay under the founder's control at that scale.</li>
+     <li>Credit is shared: this was built together with the founder.</li>
+    </ul></div>
+   </div>
+  </details>
+ </div>
+</section>
+
+<footer class="grain">
+ <div class="wrap">
+  <h2>Got a process that eats your week?</h2>
+  <p>I connect AI to the repetitive parts of the work and keep a person in charge of every decision. Tell me what it is.</p>
+  <div class="contact"><a href="mailto:danielmnm2@gmail.com">danielmnm2@gmail.com</a><a href="https://github.com/danielmnm">github.com/danielmnm</a></div>
+  <div class="tri" aria-hidden="true"><i class="dot h"></i><i class="dot r"></i><i class="dot d"></i></div>
+ </div>
+</footer>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Screen at full size"><button type="button">Close</button><img alt=""></div>
+<nav class="rail" aria-label="Jump to a project"><a class="h" href="#hive"><span class="sr">Hive</span></a><a class="r" href="#rental"><span class="sr">Rental Matcher</span></a><a class="d" href="#disregard"><span class="sr">Disregard</span></a></nav>
+
+<script>
+// zoom
+{const z=document.getElementById('zoom'),zi=z.querySelector('img');let back=null;
+ document.querySelectorAll('.pic img').forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','Show full size: '+im.alt);
+  const open=()=>{back=im;zi.src=im.src;zi.alt=im.alt;z.classList.add('on');document.body.style.overflow='hidden';z.querySelector('button').focus()};
+  im.onclick=open;im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+ const close=()=>{z.classList.remove('on');document.body.style.overflow='';back&&back.focus()};
+ z.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&z.classList.contains('on'))close()})}
+// Hive view tabs
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+ const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  const f=t.id==='t-flows';document.getElementById('n-flows').hidden=!f;document.getElementById('n-ctx').hidden=f};
+ tabs.forEach(t=>{t.onclick=()=>show(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(tabs.indexOf(t)+1)%2];n.focus();show(n)}}});
+ tabs[1].tabIndex=-1}
+
+// Honeycomb at the top of the Hive section, fading out downward
+{const s=document.getElementById('comb'),W=1600,H=1100,r=58,w=Math.sqrt(3)*r;s.setAttribute('viewBox',`0 0 ${W} ${H}`);let o='';
+ const hex=(cx,cy)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);p.push((cx+(r-4)*Math.cos(a)).toFixed(1)+' '+(cy+(r-4)*Math.sin(a)).toFixed(1))}return 'M'+p.join('L')+'Z'};
+ const filled=new Set(['13,1','14,4','1,2']);
+ for(let row=-1;row<13;row++)for(let col=-1;col<17;col++){const cx=col*w+(row%2?w/2:0),cy=row*r*1.5,k=col+','+row,f=filled.has(k);
+  o+=`<path d="${hex(cx,cy)}" fill="${f?'#2A1E05':'none'}" fill-opacity="${f?.16:0}" stroke="#2A1E05" stroke-opacity=".13" stroke-width="2"/>`}
+ s.innerHTML=o}
+
+// One continuous ground, re-laid whenever the page size changes
+function ground(){
+ const g=document.getElementById('ground'),Y=el=>el.getBoundingClientRect().top+scrollY,H=g.scrollHeight;
+ const hive=document.getElementById('hive'),rent=document.getElementById('rental'),dis=document.getElementById('disregard');
+ const hT=Y(hive),hB=hT+hive.offsetHeight,rT=Y(rent),rB=rT+rent.offsetHeight,dT=Y(dis);
+ const st=[
+  ['#F2B632',0],['#F5C452',hT*.9],['#F7D98A',hT+(hB-hT)*.35],
+  ['#F8E7B9',hB-520],['#F5EEDC',hB-140],          // warm paper: honey loses chroma before the hue turns
+  ['#EEF1EC',rT+60],['#E6EEF0',rT+380],           // cool paper, then map blue
+  ['#E6EEF0',rB-700],['oklch(0.92 0.016 215)',rB-470],  // still light behind Rental's dark text
+  // descent in even perceptual steps, starting behind Rental's last rows: hue held at the map's blue while chroma fades toward washed black's warm neutral
+  ['oklch(0.86 0.024 215)',rB-370],['oklch(0.79 0.03 215)',rB-270],['oklch(0.70 0.034 215)',rB-170],['oklch(0.60 0.035 216)',rB-80],
+  ['oklch(0.49 0.03 218)',dT+10],['oklch(0.39 0.022 220)',dT+80],['oklch(0.30 0.01 90)',dT+140],['#1C1B1A',dT+200],['#1C1B1A',H]];
+ const stops=st.map(([c,y])=>`${c} ${Math.max(0,Math.round(y))}px`).join(',');
+ g.style.backgroundImage=`linear-gradient(180deg,${stops})`;
+ g.style.backgroundImage=`linear-gradient(in oklab 180deg,${stops})`;
+}
+addEventListener('load',ground);addEventListener('resize',ground);new ResizeObserver(ground).observe(document.body);ground();
+
+// Rail: which world am I in
+{const links=[...document.querySelectorAll('.rail a')],ids=['hive','rental','disregard'];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -45% 0px'});
+ ids.forEach(i=>io.observe(document.getElementById(i)))}
+</script>
+</body>
+</html>

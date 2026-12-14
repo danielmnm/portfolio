@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disregard · AI hub (example screen)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Example screen for the portfolio. Every item, number and message here is invented. */
+:root{--ground:#EFF3F2;--sheet:#FFFFFF;--ink:#141817;--ink-2:#414B49;--muted:#6E7A78;--rule:#D2DAD8;--rule-soft:#E4EAE9;--celeste:#2F9A95;--warn:#A8562A;--ok:#3C7D4F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.bar{background:#141817;color:#EFF3F2;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center}
+.bar a{color:#7fd3cd}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px 60px}
+header{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:34px 0 18px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.stamp,.mono,.lab{font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.stamp{font-size:11px;color:var(--muted);margin-bottom:6px}
+.mark{font:600 clamp(38px,6vw,60px)/.95 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.01em}
+.mark span{color:var(--celeste)}
+.kpis{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.kpi b{display:block;font:600 30px/1 "Barlow Condensed",sans-serif}
+.kpi span{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;gap:18px;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:16px}
+h2{font:600 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px;letter-spacing:.01em}
+.lab{font-size:10px;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.role{border:1px solid var(--rule-soft);border-radius:2px;padding:11px 12px;margin-bottom:9px;cursor:pointer;transition:border-color .12s}
+.role:hover,.role.on{border-color:var(--celeste)}
+.role h3{margin:0;font:600 18px "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px}
+.role h3 i{width:7px;height:7px;border-radius:50%;background:var(--celeste);display:inline-block}
+.role h3 i.idle{background:var(--rule)}
+.role p{margin:3px 0 0;color:var(--ink-2);font-size:12.5px}
+.role .now{font:10.5px "IBM Plex Mono",monospace;color:var(--celeste);margin-top:5px;letter-spacing:.04em}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.item{border:1px solid var(--rule-soft);border-radius:2px;background:#FAFCFB;transition:border-color .12s,transform .12s}
+.item:hover{border-color:var(--celeste);transform:translateY(-1px)}
+.item svg{display:block;width:100%;height:auto;background:linear-gradient(#f6f8f7,#e9eeed);border-bottom:1px solid var(--rule-soft)}
+.item .b{padding:8px 10px}
+.item .code{font:500 10.5px "IBM Plex Mono",monospace;color:var(--celeste);letter-spacing:.08em}
+.item .n{font:600 17px/1.15 "Barlow Condensed",sans-serif;margin:2px 0 4px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{white-space:nowrap;font:10px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:2px;padding:0 5px;color:var(--muted)}
+.chip.v{color:var(--ok)}.chip.r{color:var(--celeste)}.chip.i{color:var(--warn)}.chip.u{color:#8a8f8e}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--rule);border-radius:2px;padding:5px 9px;cursor:pointer;color:var(--ink-2)}
+.tabs button.on{background:var(--ink);color:#EFF3F2;border-color:var(--ink)}
+.q{border:1px solid var(--rule-soft);border-left:2px solid var(--warn);border-radius:2px;padding:11px 12px;margin-bottom:10px}
+.q .who{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.q b{display:block;font-weight:600;margin:3px 0}
+.q p{margin:0 0 8px;color:var(--ink-2);font-size:12.5px}
+.steps{display:flex;gap:4px;margin:6px 0 9px}
+.steps span{flex:1;height:4px;background:var(--rule);border-radius:1px}
+.steps span.d{background:var(--celeste)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);background:var(--ink);color:#EFF3F2;border-radius:2px;padding:6px 10px;cursor:pointer}
+.btn.g{background:none;color:var(--ink)}
+.q.done{border-left-color:var(--ok);opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);font-weight:500}
+td{padding:8px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+td.d{font:11px "IBM Plex Mono",monospace;color:var(--muted);white-space:nowrap}
+.log{margin-top:18px}
+.flow{display:flex;gap:0;margin:4px 0 14px;flex-wrap:wrap}
+.flow div{flex:1;min-width:110px;border:1px solid var(--rule);border-right:0;padding:8px 10px;background:var(--sheet)}
+.flow div:last-child{border-right:1px solid var(--rule)}
+.flow b{display:block;font:600 16px "Barlow Condensed",sans-serif}
+.flow span{font:10px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.flow div.owner{background:#141817;color:#EFF3F2}.flow div.owner span{color:#7fd3cd}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#141817;color:#EFF3F2;font:12px "IBM Plex Mono",monospace;padding:10px 16px;border-radius:2px;opacity:0;transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font:11px "IBM Plex Mono",monospace;color:var(--muted)}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.role{margin:0}}
+@media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}.kpis{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Example screen · every item and number here is invented</span><a href="../">← Back to the portfolio</a></div>
+<div class="wrap">
+<header>
+  <div>
+    <div class="stamp">Performance &amp; daily wear · Tel Aviv · AI hub</div>
+    <h1 class="mark">DISREGARD <span>/ hub</span></h1>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>4</b><span>AI roles</span></div>
+    <div class="kpi"><b>1</b><span>shared catalogue</span></div>
+    <div class="kpi"><b id="kq">3</b><span>waiting for the owner</span></div>
+  </div>
+</header>
+
+<div class="flow" aria-label="How a request moves">
+  <div><span>01</span><b>Request saved</b></div>
+  <div><span>02</span><b>AI role works</b></div>
+  <div><span>03</span><b>Checked, with evidence</b></div>
+  <div class="owner"><span>04 · a person</span><b>Owner approves</b></div>
+  <div><span>05</span><b>Done & recorded</b></div>
+</div>
+
+<div class="grid">
+  <aside class="sheet">
+    <div class="lab"><span>AI roles</span><span>today</span></div>
+    <div class="roles" id="roles"></div>
+  </aside>
+
+  <main class="sheet">
+    <div class="lab"><span>Shared catalogue</span><span id="cc"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="cat" id="cat"></div>
+    <div class="log">
+      <div class="lab"><span>Decision record</span><span>latest first</span></div>
+      <table><thead><tr><th>Date</th><th>Decision</th><th>By</th></tr></thead><tbody id="log"></tbody></table>
+    </div>
+  </main>
+
+  <aside class="sheet">
+    <div class="lab"><span>Waiting for the owner</span><span>nothing leaves without a yes</span></div>
+    <div id="queue"></div>
+  </aside>
+</div>
+<footer>Example screen built for a portfolio · the real hub runs locally and holds the brand's own files · co-built with the founder</footer>
+</div>
+<div id="toast"></div>
+<script>
+const roles=[
+ {k:"design",n:"Designer",d:"Brand look, graphics, print files",now:"Drafting 3 reflective back marks for RT-04",on:1},
+ {k:"sourcing",n:"Sourcing",d:"Suppliers, fabrics, costs, samples",now:"Comparing 3 knit mills for the tee blank",on:1},
+ {k:"marketing",n:"Marketing",d:"Campaign ideas, content batches",now:"Writing the street-poster brief",on:1},
+ {k:"store",n:"Store",d:"Product pages, sizes, prices",now:"Idle · waiting for approved photos",on:0}];
+const tee='<path d="M60 22l18-8h44l18 8 22 20-14 14-12-8v68H64V48l-12 8-14-14z" fill="#2B2A26" stroke="#141817" stroke-width="1.6" stroke-linejoin="round"/><path d="M84 14c4 8 28 8 32 0" fill="none" stroke="#141817" stroke-width="1.4"/>';
+const shell='<path d="M62 20l20-6h36l20 6 16 18-10 82h-20l-2-50-2 56H78l-2-56-2 50H54L46 38z" fill="#1C1B1A" stroke="#141817" stroke-width="1.6" stroke-linejoin="round"/><path d="M100 16v104" stroke="#9aa5a3" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M86 14c2 10 26 10 28 0" fill="none" stroke="#9aa5a3" stroke-width="1.4"/>';
+const short='<path d="M58 30h84l10 70-40 6-12-40-12 40-40-6z" fill="#343434" stroke="#141817" stroke-width="1.6" stroke-linejoin="round"/><path d="M58 38h84" stroke="#141817" stroke-width="2"/><path d="M128 60l8 30" stroke="#141817" stroke-width="3"/>';
+const cap='<path d="M50 84c0-34 22-52 50-52s50 18 50 52z" fill="#2B2A26" stroke="#141817" stroke-width="1.6"/><path d="M40 84h124c-4 10-24 14-62 14S44 94 40 84z" fill="#141817"/><path d="M100 32v52M74 40l-6 44M126 40l6 44" stroke="#9aa5a3" stroke-width="1.2"/>';
+const hood='<path d="M58 34l22-10c6-14 34-14 40 0l22 10 20 34-14 8-8-6v62H60V70l-8 6-14-8z" fill="#56585B" stroke="#141817" stroke-width="1.6" stroke-linejoin="round"/><path d="M84 26c4 16 28 16 32 0" fill="none" stroke="#141817" stroke-width="1.4"/><rect x="82" y="88" width="36" height="16" fill="none" stroke="#141817" stroke-width="1.2"/>';
+const sock='<path d="M88 20h26v62l24 16c8 6 4 20-8 20H96c-8 0-12-6-10-14z" fill="#2B2A26" stroke="#141817" stroke-width="1.6" stroke-linejoin="round"/><path d="M88 32h26M88 40h26" stroke="#2F9A95" stroke-width="2"/>';
+const svg=p=>`<svg viewBox="0 0 200 134" role="img" aria-hidden="true">${p}</svg>`;
+const items=[
+ {c:"RT-04",n:"Washed run tee",s:"tops",a:tee,t:[["v","blank"],["r","3 prints"]]},
+ {c:"WS-02",n:"Packable wind shell",s:"outer",a:shell,t:[["r","quote"],["u","weight"]]},
+ {c:"RS-03",n:"Split-hem run short",s:"bottoms",a:short,t:[["v","pattern"],["i","fit"]]},
+ {c:"ML-05",n:"Mesh long sleeve",s:"tops",a:hood,t:[["r","swatches"],["u","price"]]},
+ {c:"RC-02",n:"Run cap",s:"accessories",a:cap,t:[["v","print spec"]]},
+ {c:"CS-06",n:"Celeste run sock",s:"accessories",a:sock,t:[["i","mill reply"]]}];
+const queue=[
+ {who:"Sourcing",t:"Send a sample request to mill B?",p:"Draft email ready: 3 sample tees, washed black, quote in shekels. Mill B was cheapest of three and the only one with low minimums.",st:3},
+ {who:"Designer",t:"Pick one of 3 reflective back marks for RT-04",p:"All three stay silver on washed black. Option 2 read best at night in the photo test.",st:3},
+ {who:"Marketing",t:"Approve the street-poster brief?",p:"10 poster ideas, 5 versions each. Nothing is printed or posted until you say yes.",st:2}];
+const log=[
+ ["12 Dec","Run tee: washed black from mill B, if the samples pass","Owner"],
+ ["10 Dec","Poster campaign waits until the tee is final","Owner"],
+ ["08 Dec","Wind shell ships in washed black only for the first drop","Owner"],
+ ["05 Dec","Celeste stays on the socks only in the first drop","Owner"]];
+const tagName={v:"verified",r:"reported",i:"inferred",u:"unknown"};
+let sec="all";const $=s=>document.querySelector(s);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("on"),2600)};
+$("#roles").innerHTML=roles.map(r=>`<div class="role" data-r="${r.k}"><h3><i class="${r.on?"":"idle"}"></i>${r.n}</h3><p>${r.d}</p><div class="now">${r.now}</div></div>`).join("");
+const secs=[["all","All"],["tops","Tops"],["outer","Outer"],["bottoms","Bottoms"],["accessories","Accessories"]];
+function cat(){const l=items.filter(i=>sec==="all"||i.s===sec);
+ $("#tabs").innerHTML=secs.map(([k,v])=>`<button class="${k===sec?"on":""}" data-s="${k}">${v}</button>`).join("");
+ $("#cc").textContent=l.length+" of "+items.length+" pieces";
+ $("#cat").innerHTML=l.map(i=>`<div class="item">${svg(i.a)}<div class="b"><div class="code">${i.c}</div><div class="n">${i.n}</div><div class="chips">${i.t.map(([k,v])=>`<span class="chip ${k}" title="${tagName[k]}">${tagName[k]} · ${v}</span>`).join("")}</div></div></div>`).join("")}
+function q(){$("#queue").innerHTML=queue.map((x,i)=>`<div class="q ${x.done?"done":""}"><div class="who">${x.who}</div><b>${x.t}</b><div class="steps">${[1,2,3,4,5].map(n=>`<span class="${n<=(x.done?5:x.st)?"d":""}"></span>`).join("")}</div><p>${x.done?x.done:x.p}</p>${x.done?"":`<div class="acts"><button class="btn" data-y="${i}">Approve</button><button class="btn g" data-n="${i}">Not now</button></div>`}</div>`).join("");
+ $("#kq").textContent=queue.filter(x=>!x.done).length}
+$("#log").innerHTML=log.map(r=>`<tr><td class="d">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-s],[data-y],[data-n],[data-r]");if(!t)return;
+ if(t.dataset.s){sec=t.dataset.s;cat()}
+ else if(t.dataset.y){queue[+t.dataset.y].done="Approved by the owner. In the real hub the role now carries it out and records it.";q();toast("Approved (example only: nothing was sent)")}
+ else if(t.dataset.n){toast("Kept waiting. The role does nothing until the owner decides.")}
+ else if(t.dataset.r){document.querySelectorAll(".role").forEach(r=>r.classList.toggle("on",r===t));toast(roles.find(r=>r.k===t.dataset.r).n+": "+roles.find(r=>r.k===t.dataset.r).now)}});
+cat();q();
+</script>
+</body>
+</html>
