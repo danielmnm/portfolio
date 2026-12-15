@@ -67,7 +67,7 @@ const projects=[
   {text:"Kitchen screen model",ev:"unknown",at:ago(5*D),by:"Context bee",src:"Not confirmed by the café yet"}],
  log:[{at:ago(5*H),text:"Ran the 30-order test batch: 28 correct, 2 missed sizes; fix drafted as a task.",by:"Worker bee"}],
  pub:false},
-{id:ids.cli,name:"csv-tidy (open source)",status:"Active",color:"#3BAA85",updated:ago(9*H),
+{id:ids.cli,name:"csv-tidy library",status:"Active",color:"#3BAA85",updated:ago(9*H),
  summary:"Sample open-source tool: a command-line cleaner for messy CSV exports. The Coding bee proposes small changes as pull requests.",
  brief:"Sample open-source tool: a command-line cleaner for messy CSV exports. The Coding bee proposes small changes as pull requests.",
  authority:"I decide on scope and merges. The Coding bee never merges or pushes to main.",
@@ -121,7 +121,11 @@ return {
   {at:ago(5*H),by:"Worker bee",text:"Added a fact in Corner Café orders",why:"Test batch result"},
   {at:ago(9*H),by:"Coding bee",text:"Sent a merge-or-close card for csv-tidy PR #14",why:"PR waiting for review"},
   {at:ago(1*D),by:"Context bee",text:"Flagged a fact as unknown in Corner Café orders",why:"No source for the kitchen screen model"},
-  {at:ago(1*D),by:"Critic",text:"Added 2 findings on the SQLite switch",why:"On-demand review"}],
+  {at:ago(1*D),by:"Critic",text:"Added 2 findings on the SQLite switch",why:"On-demand review"},
+  {at:ago(5*H),by:"Worker bee",text:"Worker bee run: 2 pieces of work, 0 changes",why:"Nightly run"},
+  {at:ago(1*D+3*H),by:"Context bee",text:"Context bee run: 3 projects checked",why:"Daily run"},
+  {at:ago(2*D),by:"Worker bee",text:"Worker bee run: 1 piece of work",why:"Nightly run"},
+  {at:ago(8*D),by:"Worker bee",text:"Worker bee run: 3 pieces of work",why:"Nightly run"}],
  queen:[
   {id:"q1",at:ago(9*H),by:"Coding bee",project:ids.cli,kind:"decide",text:"Merge or close csv-tidy PR #14 (read three date formats)?",
    context:"Adds parsing for DD/MM/YYYY, YYYY-MM-DD and 'Jan 5, 2026'. +64/−8 lines in 2 files. 212 tests pass before and after; 9 new cases added. Risk: small; ambiguous dates like 03/04 are left as text.",
@@ -162,7 +166,7 @@ return {
  schemaVersion:1,ghHide:[]};
 };
 
-window.HIVE_DEMO_FLOWS={updated:new Date(now-2*D).toISOString(),source:"Sample flows for the demo",
+window.HIVE_DEMO_FLOWS={updated:new Date(now-2*H).toISOString(),source:"Sample flows for the demo",
  notes:["Every agent writes a result with what it checked and what it did NOT do","Anything that leaves the hub waits in For the queen"],
  nodes:[
   {id:"t-day",col:0,kind:"trigger",label:"Every day 13:17",sub:"Schedule"},
@@ -196,3 +200,6 @@ window.HIVE_DEMO_CRITIC={updated:new Date(now-1*D).toISOString(),
   {project:"Corner Café orders",severity:"low",evidence:"INFERRED",where:"test batch",text:"30 orders is a small sample for drink sizes.",fix:"Add 20 orders that include sizes before the pilot."}],
  holds:[{project:"Hive",text:"Keeping the JSON file as a read-only mirror for a week is a cheap, safe rollback."}]};
 })();
+/* Press state of the primary button: keep it solid (the shorthand in the app's :active rule dropped the button's
+   background layer and faded the colour in from transparent, so it flashed hollow for ~0.1 s). */
+(function(){var st=document.createElement('style');st.textContent='.btn.pri:active{background-image:none!important;background-color:#101217!important;transition-property:transform,box-shadow!important}';(document.head||document.documentElement).appendChild(st)})();
